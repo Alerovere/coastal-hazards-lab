@@ -41,7 +41,8 @@ Viewer* that the point is a sea point of the model grid, and note its depth (dat
 ### Option A (recommended): notebook 01 in Google Colab
 
 [**Open notebook 01 – Offshore waves in Colab**](https://colab.research.google.com/github/Alerovere/coastal-hazards-lab/blob/main/notebooks/01_waves_Copernicus_MedSea.ipynb)
-(`notebooks/01_waves_Copernicus_MedSea.ipynb`)
+(`notebooks/01_waves_Copernicus_MedSea.ipynb`; you can also read it on this site:
+{doc}`../notebooks/01_waves_Copernicus_MedSea`)
 
 Save a copy in your Drive (*File → Save a copy in Drive*), then run the cells in order. The
 notebook:

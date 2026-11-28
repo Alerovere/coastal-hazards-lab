@@ -9,7 +9,8 @@ Level Projection Tool for the Venice tide gauge ({doc}`../data/sea-level-rise`).
 
 - at least **two scenarios**, a low and a high one (e.g. SSP1-2.6 and SSP5-8.5);
 - at least **two target years** (e.g. 2050 and 2100);
-- for each combination, the **median** and the **likely range** (17th–83rd percentile).
+- for each combination, the **median** and the **likely range** (17th–83rd percentile);
+- the **future inundation maps** of each combination (QGIS `r.lake`, {doc}`inundation-maps`).
 
 ## With notebook 02, Part B
 
@@ -25,7 +26,11 @@ Level Projection Tool for the Venice tide gauge ({doc}`../data/sea-level-rise`).
 5. It writes the forcing files with the median $\Delta SL$ (`forcing_event_G42_<scenario>_<year>.csv`),
    ready for QBeach if you also run XBeach with future sea level (Level 3).
 
-Without the notebook: add $\Delta SL$ to the still water level with
+6. It writes `rlake_levels_SLR.csv`: the water levels (median runup model, 17th, 50th and 83rd
+   percentile of the projections) to map each scenario and year in QGIS with `r.lake`
+   ({doc}`inundation-maps`).
+
+Without the notebooks: add $\Delta SL$ to the still water level with
 `water_levels.py --slr 0.45` (for example) and repeat the runup with `runup_transects.py`.
 
 ## Questions for your report

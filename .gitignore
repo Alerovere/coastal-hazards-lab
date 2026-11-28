@@ -12,3 +12,6 @@ __pycache__/
 *.zip
 *.h5
 *.gpkg
+
+# notebooks copied into the documentation at build time (originals in /notebooks)
+/docs/notebooks/

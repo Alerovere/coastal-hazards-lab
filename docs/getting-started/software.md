@@ -8,11 +8,17 @@
 | Google (university account is fine) | Google Colab for the notebooks; base data on Google Drive; optional: Google Earth Engine to reproduce the bathymetry | <https://colab.research.google.com> |
 | GitHub | Optional: reproduce the ICESat-2 step with SlideRule | <https://github.com> |
 
-## QGIS (Level 3)
+## QGIS (all levels)
 
-QGIS, QBeach and XBeach are needed only for Level 3 (see {doc}`../assignment`).
-Install **QGIS** version 3 or later (the long-term release, LTR, is recommended):
+QGIS is needed from Level 1, for the inundation maps; QBeach and XBeach only for Level 3 (see
+{doc}`../assignment`). Install **QGIS** version 3 or later (the long-term release, LTR, is recommended):
 <https://qgis.org/download/>. QGIS is the only software QBeach needs.
+
+The inundation maps use the GRASS tool `r.lake`. Open *Processing → Toolbox* and search
+`r.lake`: if it appears under **GRASS**, you are ready. If it does not, enable the GRASS provider
+in *Settings → Options → Processing → Providers*; if there is no GRASS provider at all, reinstall
+QGIS with GRASS (the standard installers for Windows include it; on Linux install also the GRASS
+plugin package of your distribution).
 
 ## QBeach
 
@@ -64,9 +70,10 @@ written whether the run finishes or crashes. How to launch a model:
 
 ## Python
 
-**Levels 1 and 2 need no installation**: notebooks 01 and 02 run in
+The notebooks 01, 02 and 03 need no installation: they run in
 [Google Colab](https://colab.research.google.com) and install what they need in their first
-cell. You only need a Google account and a (free) Copernicus Marine account.
+cell. You only need a Google account and a (free) Copernicus Marine account. How to open them,
+save your own copy and run them: {doc}`notebooks`.
 
 If you prefer to run the notebooks or the command-line scripts on your computer, the simplest
 way is [Miniforge](https://github.com/conda-forge/miniforge) (or Anaconda):
@@ -92,8 +99,9 @@ All levels:
 - [ ] You can open a notebook in Google Colab and save a copy in your Drive
 - [ ] You can log in to the Copernicus Marine Data Store
 - [ ] You have access to the shared Google Drive folder with the base data
+- [ ] QGIS opens and `r.lake` appears in the Processing Toolbox (GRASS)
 
 Level 3 only:
 
-- [ ] QGIS opens and the QBeach panel is visible
+- [ ] The QBeach panel is visible in QGIS
 - [ ] You know where you will run XBeach (Windows executable, compiled Linux build, or a lab PC)

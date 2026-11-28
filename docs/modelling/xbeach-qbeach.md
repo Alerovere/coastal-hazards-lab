@@ -15,45 +15,29 @@ this page only tells you what to feed it for our site:
 
 ## 1. Build one elevation surface (Genova 1942, UTM 33N)
 
-XBeach needs a single grid of bed elevations covering the dunes, the beach and the nearshore
-seabed, all in the **same vertical datum** as the water levels. Build it from two gridded
-datasets, both already in Genova 1942:
+XBeach needs a single surface from the dunes to the offshore boundary, in the **same height
+system** as the water levels (Genova 1942). Build it by merging the LiDAR DTM with the bathymetry
+of the model area, as explained step by step, with examples, in {doc}`topobathy-merge`
+(notebook 03, QGIS or `scripts/python/merge_dem.py`). The result is `topobathy_AOI_G42_UTM33_5m.tif`.
 
-1. the **LiDAR DTM** (back-barrier, dunes, dry beach) – {doc}`../data/lidar`;
-2. the **satellite-derived bathymetry** (seabed) – {doc}`../data/bathymetry`.
-
-The GNSS profiles are **not** used to build the XBeach grid: they are used for the empirical
-runup ({doc}`runup`) and as an independent check of the model topography.
-
-A practical way in QGIS:
-
-- reproject both rasters to UTM 33N (EPSG:32633) and resample them to the same cell size;
-- merge them with *Raster → Miscellaneous → Merge*, listing the LiDAR first so that it wins
-  where the two overlap (or use `scripts/python/merge_dem.py`);
-- **fill the gap at the shoreline**: the LiDAR has no data on wet sand and in the water, and the
-  satellite bathymetry is least reliable in the first decimetres of depth. Interpolate across
-  the gap (*Raster → Analysis → Fill nodata*) and look at the result along a cross-shore profile;
-- check the junction: steps of tens of centimetres between LiDAR and bathymetry are common.
-  Smooth them, and report what you did.
-
-Keep the convention **positive up**: land above 0, seabed negative. Do not convert to depths.
-
-```{admonition} Compare the model topography with your GNSS profiles
-:class: tip
-Extract the merged surface along your GNSS profiles and plot the two together. The LiDAR is
-older than the GNSS survey of May 2026: where do they differ, by how much, and how could this
-affect the erosion and runup computed by XBeach?
-```
+The GNSS profiles are **not** used to build the surface: they are used for the empirical runup
+({doc}`runup`) and as an independent check of the model topography.
 
 ## 2. Draw the grid (BathyBuilder)
 
 - Work in UTM 33N (EPSG:32633).
 - The grid origin is **offshore**; *x* increases onshore. Rotate the grid so that *x* is
-  perpendicular to the coastline and runs along your profiles.
-- The offshore boundary should be at the depth of the wave data point if possible, and at least
-  where waves are not yet breaking during the storm (rule of thumb: depth > 2 × the peak $H_s$).
-- Keep it small: a few hundred metres alongshore and a resolution of a few metres cross-shore
-  (finer on the beach) keeps run times reasonable.
+  perpendicular to the coastline and runs along your profiles: the long sides of the AOI already
+  have that direction (onshore = towards 316.5°, alongshore = 46.5°).
+- The grid must lie **inside the model area** (`04_AOI/AOI_model_Cavallino.geojson`), the area of
+  the merged surface.
+- Put the offshore boundary near the seaward edge of the AOI (about 4 km from the shoreline,
+  where the seabed is at −15 to −16 m Genova 1942): it is where the waves enter the model. Rule of
+  thumb: the depth there should be more than 2 × the peak $H_s$ of your storm, so that the waves are
+  not yet breaking at the boundary. If your grid is shorter, read its offshore depth on the
+  bathymetry and say in your report whether the rule is satisfied.
+- Keep it small: a few hundred metres alongshore around your profiles and a resolution of a few
+  metres cross-shore (finer on the beach) keeps run times reasonable.
 
 Export `bed.dep`, `x.grd`, `y.grd`.
 

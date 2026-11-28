@@ -15,6 +15,12 @@
 | XBeach | Deltares | <https://oss.deltares.nl/web/xbeach> | Roelvink et al. (2009) |
 | py-wave-runup | C. Leaman | <https://py-wave-runup.readthedocs.io> | Leaman et al., py-wave-runup (Zenodo) |
 
+## Field data
+
+The GNSS-RTK beach profiles (datasets G01–G06) were collected at Cavallino-Treporti on
+5 May 2026 by the students of the 2025–2026 Master's degree field laboratory of Ca' Foscari
+University of Venice. Please acknowledge them if you use these data.
+
 ## Key references
 
 - Roelvink, D., et al. (2009). Modelling storm impacts on beaches, dunes and barrier islands.
@@ -23,6 +29,11 @@
   16(3), 890–895.
 - Stockdon, H. F., et al. (2006). Empirical parameterization of setup, swash, and runup.
   *Coastal Engineering*, 53, 573–588.
+- Provincia di Venezia (2005). *Il rischio da mareggiata – I litorali* (Piano provinciale di
+  protezione civile), chapter 3 and table 2.3: slopes of the submerged beach of Cavallino and
+  Jesolo from Consorzio Venezia Nuova surveys.
+- Zunica, M. (1990). Beach behavior and defences along the Lido di Jesolo, Gulf of Venice, Italy.
+  *Journal of Coastal Research*, 6(3), 709–719.
 - Bernardis, M., et al. (2023). Use of ICESat-2 and Sentinel-2 open data for the derivation of
   bathymetry in shallow waters: case studies in Sardinia and in the Venice Lagoon.
   *Remote Sensing*, 15(11), 2944.

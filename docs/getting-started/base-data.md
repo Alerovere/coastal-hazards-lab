@@ -8,8 +8,8 @@ folder and keep its structure:
 RPC_Coastal_Lab_Data/
 ├── 01_GNSS_profiles/      GNSS-RTK beach profiles, 5 May 2026 (G01–G06)
 ├── 02_benchmark/          GNSS measurements on the IGM benchmark at Punta della Salute
-├── 03_bathymetry/         satellite-derived bathymetry, Genova 1942 (GeoTIFF)
-└── 04_AOI/                area of interest of the bathymetry (GeoJSON)
+├── 03_bathymetry/         bathymetry of the model area, Genova 1942 (GeoTIFF)
+└── 04_AOI/                model area for the inundation maps and XBeach (GeoJSON)
 ```
 
 Everything else (LiDAR, waves, water levels, sea-level projections) you download yourself,
@@ -17,8 +17,9 @@ following the pages of the *Data* section.
 
 ## 01 – GNSS-RTK beach profiles
 
-Six CSV files, one per group (`G01_2026-05-05_GNSS_RTK.csv` … `G06_…`), exported from
-Emlid Flow. Each file contains one or more cross-shore profiles; the profile number is in
+Six CSV files, one per survey team of the field day (`G01_2026-05-05_GNSS_RTK.csv` …
+`G06_…`), exported from Emlid Flow. The profiles were measured on 5 May 2026 by the students of the 2025–2026 Master's degree field laboratory
+of Ca' Foscari University of Venice. Each file contains one or more cross-shore profiles; the profile number is in
 the point name (e.g. `transetto 2 p14` = profile 2, point 14).
 
 **How they were measured.** A Reach base station was set up on the beach and connected via
@@ -31,7 +32,7 @@ The columns you need:
 | Column | Meaning |
 |---|---|
 | `Name` | Point name (profile and point number) |
-| `Description` | Notes taken in the field (only some groups) |
+| `Description` | Notes taken in the field (only some datasets) |
 | `Longitude`, `Latitude` | Geographic coordinates, ETRF2000 (decimal degrees) |
 | `Ellipsoidal height` | Height above the GRS80 ellipsoid at ground level (antenna height already removed), m |
 | `Easting RMS`, `Northing RMS`, `Elevation RMS` | Precision estimated by the receiver, m |
@@ -54,17 +55,21 @@ The file `benchmark_PuntaSalute_GNSS.csv` contains the seven measurements, and
 `benchmark_figure.png` shows how the benchmark links the different reference surfaces.
 The official heights of the benchmark are given in {doc}`../fundamentals/vertical-datums`.
 
-## 03 – Satellite-derived bathymetry
+## 03 – Bathymetry
 
-A GeoTIFF with seabed elevations in **Genova 1942** (m, negative below the datum), UTM zone 33N.
-How it was obtained, and its limits, are explained in {doc}`../data/bathymetry`.
+`bathy_AOI_G42_UTM33_10m.tif`: the seabed of the model area in **Genova 1942** (m, negative below
+the datum), UTM zone 33N, 10 m, one band; no data (−9999) on land and outside the AOI. It merges a
+satellite-derived bathymetry near the shore, ICESat-2 satellite lidar within 1.5 km from shore and
+EMODnet offshore. The folder also contains the input data (`inputs/`), the script
+`bathy_merge.py`, two figures and `README_bathymetry.md`. How it was obtained, and its limits, are
+explained in {doc}`../data/bathymetry`.
 
-## 04 – Area of interest
+## 04 – Model area
 
-`AOI_LidoJesolo.geojson`: the polygon used to compute the bathymetry, from the Lido inlet to
-the Piave mouth (WGS84, EPSG:4326).
+`AOI_model_Cavallino.geojson`: the **model area** (see {doc}`overview`), where all inundation maps
+are computed and XBeach is run. Geographic coordinates (WGS 84).
 
 ## Licence and citation
 
-The GNSS data were collected by the students of the 2025-26 course and are shared for
-teaching purposes only. Cite third-party data as indicated in {doc}`../reference/sources`.
+The GNSS data were collected by the students of the 2025–2026 Master's degree field laboratory
+and are shared for teaching purposes only. Cite third-party data as indicated in {doc}`../reference/sources`.

@@ -119,17 +119,21 @@ first = p.loc[p.groupby("profile")["H_G42"].idxmin(), ["profile", "x", "y"]].set
 p["dist_m"] = np.hypot(p["x"] - p["profile"].map(first["x"]),
                        p["y"] - p["profile"].map(first["y"]))
 
-p[["profile", "Name", "dist_m", "H_G42", "H_ZMPS"]].to_csv("G04_G42.csv", index=False)
+p[["profile", "Name", "x", "y", "dist_m", "H_G42", "H_ZMPS"]].round(3).to_csv("G04_G42.csv", index=False)
 ```
 
-The output file is already in the format required by `runup_transects.py` ({doc}`../modelling/runup`).
-Check the regular expression on your own point names: some groups named their points differently.
+The output file is already in the format required by notebooks 02 and 03 ({doc}`../modelling/runup`,
+{doc}`../modelling/inundation-maps`): `profile, x, y, dist_m, H_G42` (`x`, `y` in UTM 33N, needed for
+the inundation map).
+Check the regular expression on your own point names: the survey teams did not all name their points in the same way.
 
 ```{tip}
 The distance along the profile is needed for the runup analysis. In Excel you can get it by
 loading the CSV in QGIS, reprojecting the points to UTM 33N (EPSG:32633), adding `$x` and `$y`
 with the field calculator, and computing the distance from the first point with
-`=SQRT((x-x0)^2+(y-y0)^2)`.
+`=SQRT((x-x0)^2+(y-y0)^2)`. Keep the two coordinate columns and name them `x` and `y`: the
+inundation map needs them. Save the sheet as CSV with the columns `profile, x, y, dist_m, H_G42`
+(comma separator, dot as decimal separator).
 ```
 
 ```{admonition} Check your result

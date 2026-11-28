@@ -49,14 +49,15 @@ height of Stockdon et al. (2006).
 ## Notebook 02 – Runup on the transects
 
 [**Open notebook 02 – Runup on the transects in Colab**](https://colab.research.google.com/github/Alerovere/coastal-hazards-lab/blob/main/notebooks/02_runup_transects.ipynb)
-(`notebooks/02_runup_transects.ipynb`)
+(`notebooks/02_runup_transects.ipynb`; you can also read it on this site:
+{doc}`../notebooks/02_runup_transects`)
 
 Save a copy in your Drive and put in the same Drive folder (default `My Drive/coastal_lab`, the
 folder used by notebook 01):
 
 | File | From |
 |---|---|
-| `Gxx_G42.csv` – your profiles: `profile, dist_m, H_G42` (distance increasing **landward**) | Exercise 1 of {doc}`../fundamentals/vertical-datums` |
+| `Gxx_G42.csv` – the profiles you model: `profile, dist_m, H_G42` (distance increasing **landward**). You can load several datasets at once with a wildcard, e.g. `G0*_G42.csv` | Exercise 1 of {doc}`../fundamentals/vertical-datums` |
 | `waves_event_<start>_<end>.csv` | notebook 01 ({doc}`../data/waves`) |
 | the tide-gauge CSV of your event year (ZMPS, UTC+1) | {doc}`../data/water-levels` |
 
@@ -72,6 +73,12 @@ folder used by notebook 01):
 4. reports, for each profile, the maximum TWL (range across models), the regime at the peak, the
    hours spent in each regime and the **inland limit** reached by the water, with a figure of the
    inundated part of the profile.
+
+5. exports, for QGIS, the water levels (lowest, median and highest model) and a seed point on the
+   beach of each profile (`qgis_profiles_TWL.csv`, `rlake_levels_today.csv`).
+
+**Next:** map the area reached by the water on the LiDAR in QGIS with `r.lake`
+({doc}`inundation-maps`). This map is part of Level 1.
 
 **Part B** (Level 2) repeats the analysis with future sea level: see {doc}`slr-scenario`.
 
