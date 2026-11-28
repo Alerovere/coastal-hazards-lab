@@ -1,0 +1,20 @@
+# Python environment for the exercise scripts
+#   conda env create -f environment.yml
+#   conda activate coastal-lab
+name: coastal-lab
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy
+  - pandas
+  - matplotlib
+  - xarray
+  - netcdf4
+  - rasterio
+  - pyproj
+  - jupyterlab
+  - pip
+  - pip:
+      - copernicusmarine
+      - py-wave-runup

@@ -1,0 +1,14 @@
+# build
+docs/_build/
+__pycache__/
+.ipynb_checkpoints/
+
+# data never go in this repository: students download them
+data/
+*.nc
+*.tif
+*.tiff
+*.csv
+*.zip
+*.h5
+*.gpkg
