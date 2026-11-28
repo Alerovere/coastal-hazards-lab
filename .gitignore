@@ -4,7 +4,7 @@ __pycache__/
 .ipynb_checkpoints/
 
 # data never go in this repository: students download them
-data/
+/data/
 *.nc
 *.tif
 *.tiff
