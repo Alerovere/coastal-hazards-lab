@@ -6,8 +6,10 @@ to a common grid in UTM 33N (EPSG:32633) with bilinear resampling.
 
 Example
 -------
-python merge_dem.py --inputs gnss_profiles_G42.tif lidar_DTM_G42.tif sdb_G42.tif \
-       --res 2 --out dem_G42_UTM33.tif
+python merge_dem.py --inputs lidar_DTM_G42.tif sdb_G42.tif --res 2 --out dem_G42_UTM33.tif
+
+Cells left empty (e.g. the gap at the shoreline between LiDAR and bathymetry) are reported:
+fill them afterwards, for example with QGIS "Fill nodata".
 """
 import argparse
 

@@ -12,18 +12,25 @@ GNSS-RTK receivers. These profiles are the backbone of the exercise.
 
 ## Workflow
 
-| Step | What you do | Where it is explained |
-|---|---|---|
-| 1 | Install the software and get the base data | {doc}`software`, {doc}`base-data` |
-| 2 | Convert the GNSS profiles from ellipsoidal heights to Genova 1942 | {doc}`../fundamentals/vertical-datums` |
-| 3 | Download the LiDAR DTM for the onshore part of the model | {doc}`../data/lidar` |
-| 4 | Get the offshore bathymetry (provided) and understand how it was made | {doc}`../data/bathymetry` |
-| 5 | Choose a storm event | {doc}`../modelling/event-selection` |
-| 6 | Download waves and water levels for the event | {doc}`../data/waves`, {doc}`../data/water-levels` |
-| 7 | Build and run an XBeach model with QBeach | {doc}`../modelling/xbeach-qbeach` |
-| 8 | Compute runup and total water level on your profiles | {doc}`../modelling/runup` |
-| 9 | (Optional) Add a sea-level rise scenario and repeat 7–8 | {doc}`../modelling/slr-scenario` |
-| 10 | Write the report | {doc}`../reference/deliverables` |
+The levels and the grading are explained in {doc}`../assignment`. This table is the map of the
+whole exercise.
+
+| Step | What you do | Tool | Level | Where it is explained |
+|---|---|---|---|---|
+| 1 | Get the base data (and, for Level 3, install the software) | Drive; QGIS | 1 (3) | {doc}`base-data`, {doc}`software` |
+| 2 | Convert the GNSS profiles from ellipsoidal heights to Genova 1942 | Excel or Python | 1 | {doc}`../fundamentals/vertical-datums` |
+| 3 | Choose a storm event | notebook 01 | 1 | {doc}`../modelling/event-selection` |
+| 4 | Download the waves for the event | notebook 01 | 1 | {doc}`../data/waves` |
+| 5 | Download the water levels for the event | Comune di Venezia website | 1 | {doc}`../data/water-levels` |
+| 6 | Compute runup, total water level and impact regime on your profiles | notebook 02, Part A | 1 | {doc}`../modelling/runup` |
+| 7 | Download the sea-level projections for Venice | NASA tool | 2 | {doc}`../data/sea-level-rise` |
+| 8 | Repeat the runup with future sea level | notebook 02, Part B | 2 | {doc}`../modelling/slr-scenario` |
+| 9 | Download the LiDAR DTM and get the bathymetry (provided) | QGIS | 3 | {doc}`../data/lidar`, {doc}`../data/bathymetry` |
+| 10 | Build and run an XBeach model with QBeach | QGIS + QBeach | 3 | {doc}`../modelling/xbeach-qbeach` |
+| 11 | Write the report | – | all | {doc}`../reference/deliverables` |
+
+The two notebooks run in **Google Colab** (nothing to install): open them from the links on the
+pages of steps 4 and 6.
 
 ## The golden rule: one vertical datum
 

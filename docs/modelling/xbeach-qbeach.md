@@ -1,30 +1,49 @@
 # XBeach with QBeach: erosion and runup
 
+*Level 3 – up to 30 e lode.*
+
 [XBeach](https://oss.deltares.nl/web/xbeach) is a process-based model of nearshore
 hydrodynamics and morphodynamics during storms. [QBeach](https://qbeach.readthedocs.io/en/latest/)
-is a QGIS plugin that builds XBeach models "pointy-clicky" from layers on the map. Read the
-QBeach user guide before the session; this page tells you what to feed it for our site.
+is a QGIS plugin that builds XBeach models "pointy-clicky" from layers on the map. Installation
+is described in {doc}`../getting-started/software`. Read the QBeach user guide before the session;
+this page only tells you what to feed it for our site:
+
+- BathyBuilder (grid and bed levels): <https://qbeach.readthedocs.io/en/latest/userguide/bathybuilder.html>
+- ModelMaker (parameters, tide and waves): <https://qbeach.readthedocs.io/en/latest/userguide/modelmaker.html>
+- ResultsWrangler (inspect the output): <https://qbeach.readthedocs.io/en/latest/userguide/resultswrangler.html>
+- Launch XBeach: <https://qbeach.readthedocs.io/en/latest/runamodel/launchxbeach.html>
 
 ## 1. Build one elevation surface (Genova 1942, UTM 33N)
 
 XBeach needs a single grid of bed elevations covering the dunes, the beach and the nearshore
-seabed, all in the **same vertical datum** as the water levels. Combine, in this order of
-priority:
+seabed, all in the **same vertical datum** as the water levels. Build it from two gridded
+datasets, both already in Genova 1942:
 
-1. your **GNSS profiles** (beach, May 2026) – the most recent and most accurate data;
-2. the **LiDAR DTM** (dunes and back-barrier) – {doc}`../data/lidar`;
-3. the **satellite-derived bathymetry** (seabed) – {doc}`../data/bathymetry`.
+1. the **LiDAR DTM** (back-barrier, dunes, dry beach) – {doc}`../data/lidar`;
+2. the **satellite-derived bathymetry** (seabed) – {doc}`../data/bathymetry`.
+
+The GNSS profiles are **not** used to build the XBeach grid: they are used for the empirical
+runup ({doc}`runup`) and as an independent check of the model topography.
 
 A practical way in QGIS:
 
-- interpolate the GNSS points of your profiles into a narrow raster strip
-  (*Processing → Interpolation → TIN interpolation*, 2 m cells);
-- merge the three rasters with *Raster → Miscellaneous → Merge*, listing the GNSS raster first
-  so that it wins where layers overlap (or use `scripts/python/merge_dem.py`);
-- check the junctions: steps of tens of centimetres between LiDAR and bathymetry around the
-  waterline are common. Smooth them, and report it.
+- reproject both rasters to UTM 33N (EPSG:32633) and resample them to the same cell size;
+- merge them with *Raster → Miscellaneous → Merge*, listing the LiDAR first so that it wins
+  where the two overlap (or use `scripts/python/merge_dem.py`);
+- **fill the gap at the shoreline**: the LiDAR has no data on wet sand and in the water, and the
+  satellite bathymetry is least reliable in the first decimetres of depth. Interpolate across
+  the gap (*Raster → Analysis → Fill nodata*) and look at the result along a cross-shore profile;
+- check the junction: steps of tens of centimetres between LiDAR and bathymetry are common.
+  Smooth them, and report what you did.
 
 Keep the convention **positive up**: land above 0, seabed negative. Do not convert to depths.
+
+```{admonition} Compare the model topography with your GNSS profiles
+:class: tip
+Extract the merged surface along your GNSS profiles and plot the two together. The LiDAR is
+older than the GNSS survey of May 2026: where do they differ, by how much, and how could this
+affect the erosion and runup computed by XBeach?
+```
 
 ## 2. Draw the grid (BathyBuilder)
 
@@ -40,7 +59,7 @@ Export `bed.dep`, `x.grd`, `y.grd`.
 
 ## 3. Forcing and parameters (ModelMaker)
 
-- Load your forcing CSV (from `water_levels.py`) as a table layer in QGIS, with correct field
+- Load your forcing CSV (`forcing_event_G42.csv` from notebook 02, or the output of `water_levels.py`) as a table layer in QGIS, with correct field
   types (date-time and decimals, not strings).
 - Map the fields: tide level = **water level in Genova 1942**, wave height = `Hs_m`,
   period = `Tp_s`, direction = `dir_from_deg`. Use the same tide for both offshore corners.

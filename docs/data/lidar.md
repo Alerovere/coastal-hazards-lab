@@ -1,5 +1,7 @@
 # LiDAR topography (onshore)
 
+*Level 3 (XBeach).*
+
 The onshore part of the XBeach model (beach, dunes, back-barrier) comes from the airborne
 LiDAR surveys of the Italian Ministry of Environment (*Piano Straordinario di
 Telerilevamento Ambientale*, PST-A), freely available under a CC BY 4.0 licence.
@@ -19,8 +21,9 @@ Telerilevamento Ambientale*, PST-A), freely available under a CC BY 4.0 licence.
 Use the **DTM**: buildings and vegetation have been removed, and XBeach needs the ground.
 
 ```{note}
-The LiDAR is older than the GNSS profiles of May 2026. The beach has changed since then:
-this is why you will use the GNSS profiles, not the LiDAR, for the beach itself (see
+The LiDAR is older than the GNSS profiles of May 2026, and the beach has changed since then.
+The LiDAR (with the bathymetry) builds the XBeach grid, while the GNSS profiles are used for
+the empirical runup: comparing the two is part of the exercise (see
 {doc}`../modelling/xbeach-qbeach`).
 ```
 

@@ -1,5 +1,7 @@
 # Waves: Copernicus Mediterranean reanalysis
 
+*Level 1 – required.*
+
 Offshore wave conditions come from the **Mediterranean Sea Waves Reanalysis**
 (`MEDSEA_MULTIYEAR_WAV_006_012`) of the Copernicus Marine Service.
 
@@ -34,23 +36,42 @@ Cavallino-Treporti is around **45.40° N, 12.52° E**. Check on the Copernicus *
 Viewer* that the point is a sea point of the model grid, and note its depth (dataset
 `…_staticbathy`): it will be the depth of the offshore boundary of your XBeach model.
 
-## 3. Download with the script
+## 3. Download and analyse the waves
 
-`scripts/python/download_waves.py` downloads a small box around your point for the dates of
-your event and writes a CSV with the time series at the nearest sea point:
+### Option A (recommended): notebook 01 in Google Colab
+
+[**Open notebook 01 – Offshore waves in Colab**](https://colab.research.google.com/github/Alerovere/coastal-hazards-lab/blob/main/notebooks/01_waves_Copernicus_MedSea.ipynb)
+(`notebooks/01_waves_Copernicus_MedSea.ipynb`)
+
+Save a copy in your Drive (*File → Save a copy in Drive*), then run the cells in order. The
+notebook:
+
+1. logs in to Copernicus Marine and downloads the hourly record (1985 → end of the reanalysis)
+   at the nearest sea point to your virtual buoy;
+2. plots the wave climate and the wave rose;
+3. lists the storms (peaks above the 99th percentile of $H_s$, separated by at least 72 h)
+   with their peak height, period and direction: use it to choose your event;
+4. fits Gumbel and GEV distributions to the annual maxima, so you can say how rare your storm was;
+5. cuts the window of your event and saves it as `waves_event_<start>_<end>.csv`;
+6. optionally draws a map of $H_s$ over the northern Adriatic at the peak of your storm.
+
+### Option B: command-line script
+
+If you prefer to work on your computer, `scripts/python/download_waves.py` downloads a small box
+around your point for the dates of your event and writes the same CSV:
 
 ```bash
 python scripts/python/download_waves.py --lat 45.40 --lon 12.52 \
        --start 2019-11-10 --end 2019-11-15 --out waves_event.csv
 ```
 
-The CSV has the columns `time_utc, Hs_m, Tp_s, Tm02_s, dir_from_deg`.
+Either way, the CSV has the columns `time_utc, Hs_m, Tp_s, Tm02_s, dir_from_deg`.
 
 ```{note}
-Copernicus periodically merges and renames datasets. If the script reports that the dataset
-ID does not exist, open the *Data access* tab of the product page, copy the ID of the hourly
-reanalysis dataset (or of the *interim* dataset for the most recent months) and pass it with
-`--dataset-id`.
+Copernicus periodically merges and renames datasets. If the notebook or the script reports that
+the dataset ID does not exist, open the *Data access* tab of the product page, copy the ID of the
+hourly reanalysis dataset (or of the *interim* dataset for the most recent months) and paste it in
+the notebook settings, or pass it to the script with `--dataset-id`.
 ```
 
 ## 4. From reanalysis to XBeach boundary conditions

@@ -1,5 +1,7 @@
 # Choosing a storm event
 
+*Level 1 – required.*
+
 Each group chooses **one event** to model. It does not need to be exceptional: a moderate
 storm with a well-documented water level is often more instructive than a record one.
 
@@ -14,8 +16,9 @@ storm with a well-documented water level is often more instructive than a record
 1. **High water levels.** The Comune di Venezia and ISPRA publish the lists of the highest tides
    (*acque alte*) recorded at Punta della Salute, with date and maximum level above ZMPS.
    Levels ≥ 110 cm above ZMPS are considered *acqua alta*; ≥ 140 cm *exceptional*.
-2. **High waves.** Download one year (or more) of `VHM0` at your offshore point and look for
-   the peaks above, for example, the 99th percentile.
+2. **High waves.** Notebook 01 ({doc}`../data/waves`) lists all the storms of the wave
+   reanalysis at Cavallino (peaks above the 99th percentile of $H_s$), with peak height,
+   period and direction, and tells you the return period of each peak.
 3. **Both together.** The most damaging events for the beach combine a surge and large
    waves. In the northern Adriatic this typically happens with *Scirocco* (SE wind blowing
    along the Adriatic). *Bora* storms bring short, steep waves from ENE with lower surges.
@@ -32,5 +35,6 @@ For the chosen event:
   (typically 24–72 h);
 - note the time of the peak water level and of the peak wave height: do they coincide?
 
-Save the forcing time series (see `scripts/python/water_levels.py`): you will load it into
-QBeach and use it for the runup calculation.
+Write the window in notebook 01 (it saves the waves of the event) and in notebook 02 (it
+merges waves and water level and saves the forcing file `forcing_event_G42.csv`, which you
+can also load into QBeach).

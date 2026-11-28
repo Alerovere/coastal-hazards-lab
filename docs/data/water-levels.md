@@ -1,5 +1,7 @@
 # Water levels: Venice tide gauges
 
+*Level 1 – required.*
+
 The water level used in XBeach and in the runup calculation is the **still water level**
 (SWL): astronomical tide + storm surge (+ the slow rise of mean sea level). Venice has one of
 the longest tide-gauge records in the world, available from three sources.

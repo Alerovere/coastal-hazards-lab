@@ -1,5 +1,7 @@
 # Vertical datums: from the ellipsoid to Genova 1942
 
+*Level 1 – required.*
+
 ## Three kinds of height
 
 **Ellipsoidal height (*h*).** GNSS receivers measure positions relative to a mathematical
@@ -67,6 +69,68 @@ from the measurements in the shared folder.
    - the age of the IGM height (2005) and the subsidence of Venice (order of 1 mm/yr);
    - the base station: all profiles of 5 May share the same base, so any error in its
      position shifts all points by the same amount.
+
+### Doing it in Excel (or any spreadsheet)
+
+Excel is perfectly adequate for this exercise; LibreOffice Calc and Google Sheets work the same way.
+
+1. **Import the CSV correctly.** The files use the comma as column separator and the dot as
+   decimal separator. With Italian (or other European) regional settings, double-clicking the file
+   often merges the columns or turns `43.412` into a wrong number. Use instead
+   *Data → From Text/CSV*, choose *Delimiter: Comma* and, under the locale/file origin option,
+   *English (United States)*; or open the file in Google Sheets with *File → Import*.
+2. **Benchmark.** In the benchmark sheet compute `=AVERAGE(...)`, `=MEDIAN(...)` and `=STDEV.S(...)`
+   of the `Ellipsoidal height` column, then $N$ in a separate cell
+   (for example `=B10-1.3668`).
+3. **Profiles.** In your group's file add a column `H_G42` with
+   `=[Ellipsoidal height cell] - $N$cell` (use an absolute reference such as `$B$10` for $N$),
+   and a column `H_ZMPS` with `= H_G42 + 0.2356`.
+4. **Plot** each profile: elevation (`H_G42`) against point number, or against the distance from
+   the first point (see the tip below).
+
+### Doing it in Python
+
+If you are comfortable with Python, the same steps take a few lines with `pandas`:
+
+```python
+import numpy as np
+import pandas as pd
+from pyproj import Transformer
+
+bm = pd.read_csv("02_benchmark/benchmark_PuntaSalute_GNSS.csv")
+h_c1 = bm["Ellipsoidal height"].median()   # or .mean(): justify your choice
+print(bm["Ellipsoidal height"].describe())
+
+H_C1 = 1.3668                              # IGM height of C1, Genova 1942 (m)
+N = h_c1 - H_C1                            # local geoid undulation
+
+p = pd.read_csv("01_GNSS_profiles/G04_2026-05-05_GNSS_RTK.csv")
+p["H_G42"] = p["Ellipsoidal height"] - N
+p["H_ZMPS"] = p["H_G42"] + 0.2356
+
+# profile number from the point name, e.g. "transetto 2 p14" -> 2
+p["profile"] = p["Name"].str.extract(r"(\d+)\D+\d+\s*$")[0]
+
+# cross-shore distance from the lowest (most seaward) point of each profile, in metres
+to_utm = Transformer.from_crs(4326, 32633, always_xy=True)
+p["x"], p["y"] = to_utm.transform(p["Longitude"].values, p["Latitude"].values)
+p = p.dropna(subset=["profile"])          # points that do not belong to a profile
+first = p.loc[p.groupby("profile")["H_G42"].idxmin(), ["profile", "x", "y"]].set_index("profile")
+p["dist_m"] = np.hypot(p["x"] - p["profile"].map(first["x"]),
+                       p["y"] - p["profile"].map(first["y"]))
+
+p[["profile", "Name", "dist_m", "H_G42", "H_ZMPS"]].to_csv("G04_G42.csv", index=False)
+```
+
+The output file is already in the format required by `runup_transects.py` ({doc}`../modelling/runup`).
+Check the regular expression on your own point names: some groups named their points differently.
+
+```{tip}
+The distance along the profile is needed for the runup analysis. In Excel you can get it by
+loading the CSV in QGIS, reprojecting the points to UTM 33N (EPSG:32633), adding `$x` and `$y`
+with the field calculator, and computing the distance from the first point with
+`=SQRT((x-x0)^2+(y-y0)^2)`.
+```
 
 ```{admonition} Check your result
 :class: tip

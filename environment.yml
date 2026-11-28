@@ -9,6 +9,10 @@ dependencies:
   - numpy
   - pandas
   - matplotlib
+  - scipy
+  - openpyxl
+  - windrose
+  - cartopy
   - xarray
   - netcdf4
   - rasterio
