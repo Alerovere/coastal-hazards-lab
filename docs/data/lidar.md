@@ -1,6 +1,13 @@
 # LiDAR topography (onshore)
 
-*Level 1 (inundation map) and Level 3 (XBeach grid).*
+```{admonition} At a glance
+:class: note
+**Step 7** · Level 1 (and Level 3) · MASE portal and QGIS
+
+**You need:** the AOI `AOI_model_Cavallino.geojson`
+
+**You get:** `dtm_AOI_G42_UTM33_2m.tif`, the LiDAR of the model area
+```
 
 The topography of the beach, the dunes and the back-barrier comes from the airborne
 LiDAR surveys of the Italian Ministry of Environment (*Piano Straordinario di

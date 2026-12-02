@@ -1,6 +1,13 @@
 # Inundation maps in QGIS (`r.lake`)
 
-*Level 1 (map of your storm today) – required. Level 2 (maps with future sea level).*
+```{admonition} At a glance
+:class: note
+**Step 8** (Level 1, the storm today) and **Step 12** (Level 2, future sea level) · QGIS `r.lake`
+
+**You need:** `dtm_AOI_G42_UTM33_2m.tif`, `qgis_profiles_TWL.csv`, `rlake_levels_today.csv` (Level 2: `rlake_levels_SLR.csv`)
+
+**You get:** the flooded-area rasters and the maps for the report
+```
 
 The runup analysis ({doc}`runup`) gives you the maximum total water level (TWL) of your storm on
 each GNSS profile. A profile is a line: to show **which part of the beach, of the dunes and of the

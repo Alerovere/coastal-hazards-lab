@@ -46,7 +46,7 @@ All elevations in this lab are expressed in the Italian national height system
 ```{note}
 The data you need are **not** stored in this repository. A few base datasets are shared
 in a Google Drive folder (see {doc}`getting-started/base-data`); everything else is
-downloaded by you from the original sources, following the tutorials in the *Data* section.
+downloaded by you from the original sources, following the pages of each step (menu on the left).
 ```
 
 ```{admonition} Acknowledgements
@@ -60,51 +60,52 @@ University of Venice. Thank you!
 :caption: The assignment
 
 assignment
-```
-
-```{toctree}
-:maxdepth: 2
-:caption: Getting started
-
-getting-started/overview
-getting-started/software
-getting-started/notebooks
-getting-started/base-data
-```
-
-```{toctree}
-:maxdepth: 2
-:caption: Fundamentals
-
-fundamentals/vertical-datums
-```
-
-```{toctree}
-:maxdepth: 2
-:caption: Data
-
-data/lidar
-data/bathymetry
-data/waves
-data/water-levels
-data/sea-level-rise
-```
-
-```{toctree}
-:maxdepth: 2
-:caption: Modelling
-
-modelling/event-selection
-modelling/runup
-modelling/inundation-maps
-modelling/slr-scenario
-modelling/topobathy-merge
-modelling/xbeach-qbeach
+Overview: site, workflow, model area <getting-started/overview>
 ```
 
 ```{toctree}
 :maxdepth: 1
-:caption: Notebooks
+:caption: Step 1 – Before you start
+
+Software and accounts <getting-started/software>
+Running the notebooks in Colab <getting-started/notebooks>
+Base data (shared folder) <getting-started/base-data>
+```
+
+```{toctree}
+:maxdepth: 1
+:caption: Level 1 – Runup and inundation map
+
+Step 2 – Vertical datums <fundamentals/vertical-datums>
+Step 3 – Choosing a storm <modelling/event-selection>
+Step 4 – Waves <data/waves>
+Step 5 – Water levels <data/water-levels>
+Step 6 – Runup on the profiles <modelling/runup>
+Step 7 – LiDAR <data/lidar>
+Steps 8 and 12 – Inundation maps <modelling/inundation-maps>
+Step 9 – What to hand in <reference/deliverables>
+```
+
+```{toctree}
+:maxdepth: 1
+:caption: Level 2 – Sea-level rise
+
+Step 10 – Sea-level projections <data/sea-level-rise>
+Step 11 – The same storm, future sea level <modelling/slr-scenario>
+```
+
+```{toctree}
+:maxdepth: 1
+:caption: Level 3 – XBeach
+
+The bathymetry (provided) <data/bathymetry>
+Step 14 – Merging LiDAR and bathymetry <modelling/topobathy-merge>
+Steps 13 and 15 – XBeach with QBeach <modelling/xbeach-qbeach>
+```
+
+```{toctree}
+:maxdepth: 1
+:caption: Notebooks (read-only copies)
 
 notebooks/01_waves_Copernicus_MedSea
 notebooks/02_runup_transects
@@ -113,10 +114,9 @@ notebooks/ATL24_Lido_Jesolo_SlideRule
 ```
 
 ```{toctree}
-:maxdepth: 2
+:maxdepth: 1
 :caption: Reference
 
-reference/deliverables
 reference/scripts
 reference/sources
 ```

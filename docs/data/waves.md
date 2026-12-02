@@ -1,6 +1,13 @@
 # Waves: Copernicus Mediterranean reanalysis
 
-*Level 1 – required.*
+```{admonition} At a glance
+:class: note
+**Step 4** · Level 1 · notebook 01 (Colab)
+
+**You need:** a Copernicus Marine account and the dates of your event
+
+**You get:** `waves_event_<start>_<end>.csv` (plus the wave climate, the storm list and return levels)
+```
 
 Offshore wave conditions come from the **Mediterranean Sea Waves Reanalysis**
 (`MEDSEA_MULTIYEAR_WAV_006_012`) of the Copernicus Marine Service.
@@ -21,8 +28,10 @@ Waves are available only **from 1985 onwards**. Choose an event after that date 
 
 ## 1. Create an account and log in
 
-Register (free) at <https://data.marine.copernicus.eu/register>, then store your credentials
-once on your computer:
+Register (free) at <https://data.marine.copernicus.eu/register> and activate the account from the
+e-mail you receive. In **Colab** you do nothing else: notebook 01 asks for your username and
+password when it starts the download. Only if you use the command-line script on your computer,
+store your credentials once with:
 
 ```bash
 copernicusmarine login
@@ -34,7 +43,9 @@ Use a model grid point **offshore** of the beach, in water deeper than about 10�
 the waves are not yet modified by the nearshore seabed. A good starting point for
 Cavallino-Treporti is around **45.40° N, 12.52° E**. Check on the Copernicus *MyOcean
 Viewer* that the point is a sea point of the model grid, and note its depth (dataset
-`…_staticbathy`): it will be the depth of the offshore boundary of your XBeach model.
+`…_staticbathy`). The point does not have to coincide with the offshore boundary of the XBeach
+model (the seaward edge of the AOI, at −15 to −16 m): at that distance from the coast the
+offshore waves are practically the same.
 
 ## 3. Download and analyse the waves
 

@@ -1,6 +1,13 @@
 # Satellite-derived bathymetry (offshore)
 
-*Level 3 (XBeach).*
+```{admonition} At a glance
+:class: note
+Level 3 · **nothing to compute**: the bathymetry is provided
+
+**You need:** –
+
+**You get:** `03_bathymetry/bathy_AOI_G42_UTM33_10m.tif` in the base data. Read this page to know how it was made and how accurate it is
+```
 
 There is no public high-resolution survey of the nearshore seabed in front of
 Cavallino-Treporti. The offshore part of the XBeach model therefore uses a

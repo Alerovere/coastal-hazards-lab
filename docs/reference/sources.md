@@ -32,6 +32,8 @@ University of Venice. Please acknowledge them if you use these data.
 - Provincia di Venezia (2005). *Il rischio da mareggiata – I litorali* (Piano provinciale di
   protezione civile), chapter 3 and table 2.3: slopes of the submerged beach of Cavallino and
   Jesolo from Consorzio Venezia Nuova surveys.
+- EMODnet Bathymetry Consortium (2024). EMODnet Digital Bathymetry (DTM 2024).
+  <https://emodnet.ec.europa.eu/en/bathymetry>
 - Zunica, M. (1990). Beach behavior and defences along the Lido di Jesolo, Gulf of Venice, Italy.
   *Journal of Coastal Research*, 6(3), 709–719.
 - Bernardis, M., et al. (2023). Use of ICESat-2 and Sentinel-2 open data for the derivation of

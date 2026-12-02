@@ -1,6 +1,13 @@
 # The same storm with future sea level
 
-*Level 2 – up to 27/30.*
+```{admonition} At a glance
+:class: note
+**Step 11** · Level 2 · notebook 02, Part B (Colab)
+
+**You need:** the inputs of Part A and the NASA `.xlsx` file
+
+**You get:** tables and figures with future sea level and `rlake_levels_SLR.csv` for the maps of step 12
+```
 
 You need: the inputs of Part A of notebook 02 ({doc}`runup`) and the `.xlsx` file of the NASA Sea
 Level Projection Tool for the Venice tide gauge ({doc}`../data/sea-level-rise`).
@@ -25,7 +32,6 @@ Level Projection Tool for the Venice tide gauge ({doc}`../data/sea-level-rise`).
    foot and crest (`profile_<id>_SLR.png`).
 5. It writes the forcing files with the median $\Delta SL$ (`forcing_event_G42_<scenario>_<year>.csv`),
    ready for QBeach if you also run XBeach with future sea level (Level 3).
-
 6. It writes `rlake_levels_SLR.csv`: the water levels (median runup model, 17th, 50th and 83rd
    percentile of the projections) to map each scenario and year in QGIS with `r.lake`
    ({doc}`inundation-maps`).

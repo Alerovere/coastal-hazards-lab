@@ -1,6 +1,13 @@
 # Sea-level rise projections (IPCC AR6)
 
-*Level 2.*
+```{admonition} At a glance
+:class: note
+**Step 10** · Level 2 · NASA Sea Level Projection Tool
+
+**You need:** nothing: a web browser
+
+**You get:** the `.xlsx` file of the projections at the Venice tide gauge
+```
 
 To explore what the same storm would do in the future, use the regional sea-level projections
 of the IPCC Sixth Assessment Report (AR6), distributed by NASA through the **Sea Level

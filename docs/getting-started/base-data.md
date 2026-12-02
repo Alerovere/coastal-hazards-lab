@@ -1,8 +1,11 @@
 # Base data (shared folder)
 
 A few datasets were produced specifically for this course and are shared in a Google Drive
-folder. The link is given by the instructor on the course page (Moodle). Download the whole
-folder and keep its structure:
+folder. The link is given by the instructor on the course page (Moodle). The folder is read-only:
+
+- for the work in **QGIS**, download it to your computer and keep its structure;
+- for the **notebooks**, copy the files you need into your own Drive folder `coastal_lab`
+  ({doc}`notebooks`).
 
 ```text
 RPC_Coastal_Lab_Data/
@@ -13,7 +16,7 @@ RPC_Coastal_Lab_Data/
 ```
 
 Everything else (LiDAR, waves, water levels, sea-level projections) you download yourself,
-following the pages of the *Data* section.
+following the pages of steps 4, 5, 7 and 10.
 
 ## 01 – GNSS-RTK beach profiles
 

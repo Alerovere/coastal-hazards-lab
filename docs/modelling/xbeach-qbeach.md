@@ -1,6 +1,13 @@
 # XBeach with QBeach: erosion and runup
 
-*Level 3 – up to 30 e lode.*
+```{admonition} At a glance
+:class: note
+**Steps 13 and 15** · Level 3 · QBeach (QGIS plugin) and XBeach
+
+**You need:** `topobathy_AOI_G42_UTM33_5m.tif` and `forcing_event_G42.csv`
+
+**You get:** the XBeach run: erosion, volumes, runup, to compare with the empirical runup
+```
 
 [XBeach](https://oss.deltares.nl/web/xbeach) is a process-based model of nearshore
 hydrodynamics and morphodynamics during storms. [QBeach](https://qbeach.readthedocs.io/en/latest/)

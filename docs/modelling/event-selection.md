@@ -1,8 +1,16 @@
 # Choosing a storm event
 
-*Level 1 – required.*
+```{admonition} At a glance
+:class: note
+**Step 3** · Level 1 · notebook 01 and the Comune di Venezia lists
 
-Each group chooses **one event** to model. It does not need to be exceptional: a moderate
+**You need:** the storm list of notebook 01
+
+**You get:** the start and end of your event (UTC), which you tell the instructor in class
+```
+
+Each group chooses **one event** to model and tells the instructor in class. Several groups may
+choose the same event. It does not need to be exceptional: a moderate
 storm with a well-documented water level is often more instructive than a record one.
 
 ## Constraints

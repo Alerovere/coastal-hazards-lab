@@ -1,6 +1,13 @@
 # Merging LiDAR and bathymetry (topo-bathymetry)
 
-*Level 3 – the surface on which XBeach runs.*
+```{admonition} At a glance
+:class: note
+**Step 14** · Level 3 · notebook 03 (Colab) or QGIS
+
+**You need:** the four LiDAR tiles, `bathy_AOI_G42_UTM33_10m.tif`, the AOI
+
+**You get:** `topobathy_AOI_G42_UTM33_5m.tif`, the surface on which XBeach runs
+```
 
 XBeach needs **one** surface that goes from the dunes down to the offshore boundary of the model.
 No single dataset does that: the LiDAR stops at the waterline, the bathymetry starts there. In

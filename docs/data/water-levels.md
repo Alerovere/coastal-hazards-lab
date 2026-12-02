@@ -1,6 +1,13 @@
 # Water levels: Venice tide gauges
 
-*Level 1 – required.*
+```{admonition} At a glance
+:class: note
+**Step 5** · Level 1 · Comune di Venezia website
+
+**You need:** the year of your event
+
+**You get:** the tide-gauge CSV of that year, in your `coastal_lab` folder: notebook 02 converts it
+```
 
 The water level used in XBeach and in the runup calculation is the **still water level**
 (SWL): astronomical tide + storm surge (+ the slow rise of mean sea level). Venice has one of
@@ -43,7 +50,12 @@ conversions are needed before using the data:
 | Time | **solar time UTC+1 all year** (no daylight saving) | **UTC**, like the wave data: subtract 1 hour |
 | Vertical datum | **ZMPS** (Zero Mareografico di Punta della Salute 1897) | **Genova 1942**: $H_{G42} = H_{ZMPS} - 0.2356$ m |
 
-The script `scripts/python/water_levels.py` reads a Comune di Venezia file, applies the three
+**With notebook 02 you do not have to convert anything by hand**: put the downloaded CSV file of
+your event year in your Drive folder `coastal_lab`, write its name (or a pattern such as
+`Piattaforma*.csv`) in the notebook settings, and the notebook applies the three conversions.
+Check the values it prints.
+
+Without the notebook, the script `scripts/python/water_levels.py` reads a Comune di Venezia file, applies the three
 conversions, cuts the event window and merges it with your wave CSV:
 
 ```bash

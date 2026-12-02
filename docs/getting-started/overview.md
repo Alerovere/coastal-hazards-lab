@@ -77,5 +77,6 @@ difference between ZMPS and Genova 1942) is as large as many storm surges you wi
 
 ## Teamwork
 
-Groups are assigned on **Moodle**. All groups can use all the GNSS profiles (datasets G01–G06)
-and can share the LiDAR, bathymetry, wave and water-level data; each group writes its own report.
+Groups of 4 students (at least 3) are assigned on **Moodle**. All groups can use all the GNSS
+profiles (datasets G01–G06) and model at least three of them; they can share the LiDAR, bathymetry,
+wave and water-level data; each group writes its own report.

@@ -15,10 +15,12 @@ QGIS is needed from Level 1, for the inundation maps; QBeach and XBeach only for
 <https://qgis.org/download/>. QGIS is the only software QBeach needs.
 
 The inundation maps use the GRASS tool `r.lake`. Open *Processing → Toolbox* and search
-`r.lake`: if it appears under **GRASS**, you are ready. If it does not, enable the GRASS provider
-in *Settings → Options → Processing → Providers*; if there is no GRASS provider at all, reinstall
-QGIS with GRASS (the standard installers for Windows include it; on Linux install also the GRASS
-plugin package of your distribution).
+`r.lake`: if it appears under **GRASS**, you are ready. If it does not, open
+*Plugins → Manage and Install Plugins → Installed* and tick **GRASS Processing Provider** (in older
+versions: *Settings → Options → Processing → Providers*, activate GRASS). If there is no GRASS
+provider at all, reinstall QGIS with GRASS: the standalone installer for Windows includes it; on
+Linux install also the GRASS plugin package of your distribution (`qgis-plugin-grass` on
+Debian/Ubuntu); on macOS, if GRASS is missing, use a computer of the university labs.
 
 ## QBeach
 
