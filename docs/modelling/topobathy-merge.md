@@ -178,7 +178,7 @@ the folder, it also compares the merged surface with your GNSS points.
 | bathymetry | 8 | +0.71 m |
 
 The beach of 2026 is about half a metre higher than in the older LiDAR, and even more in the swash
-zone: the model starts from a lower beach than the one measured by the students. How would this
+zone: the model starts from a lower beach than the one measured with GNSS in May 2026. How would this
 change the erosion and the runup computed by XBeach?
 ```
 

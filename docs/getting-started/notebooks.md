@@ -50,7 +50,7 @@ You can read every notebook, without running it, in the *Notebooks* section of t
 ## 3. Run it
 
 1. Read the first cells: they list the input files and the outputs.
-2. Edit **only the cells marked ✏️**: file names, dates, your group. Many settings are forms on
+2. Edit **only the cells marked ✏️**: file names, dates, the name of your group. Many settings are forms on
    the right of the cell; the code updates by itself.
 3. Run the cells **in order**, one at a time, with ▶ or *Shift + Enter*: read the output and the
    figures before going on. *Runtime → Run all* runs everything in one go, once you know it works.
@@ -62,11 +62,12 @@ You can read every notebook, without running it, in the *Notebooks* section of t
 ```{admonition} Example – the first run of notebook 02
 :class: tip
 1. *Open in Colab* → *File → Save a copy in Drive*.
-2. Section 2: write your group (`G04`), the name of your profile file (`G04_G42.csv`), of your
+2. Section 2: write the name of your Moodle group (only for the output folder), the profile
+   files you want to model (one, e.g. `G04_G42.csv`, or all, `G0*_G42.csv`), the names of your
    wave file and of your tide-gauge file, and the start and end of your storm.
 3. Run the cells one by one. Section 3 prints the column names it found in the tide-gauge file and
    the highest water level: check them before going on.
-4. At the end, `My Drive/coastal_lab/runup_G04/` contains tables, figures and the forcing for
+4. At the end, `My Drive/coastal_lab/runup_<group>/` contains tables, figures and the forcing for
    QBeach.
 ```
 

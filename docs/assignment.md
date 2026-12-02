@@ -10,7 +10,7 @@ along the way: you do not need to read them all, only the ones on the path you c
 > with the sea level of the future?*
 
 Each group chooses **one real storm** that hit the Venetian coast after 1985 and reconstructs
-how high the water reached on the **beach profiles** of Cavallino-Treporti, measured with GNSS-RTK in
+how high the water reached on at least three **beach profiles** of Cavallino-Treporti, measured with GNSS-RTK in
 May 2026 by the students of the 2025–2026 Master's degree field laboratory.
 Depending on the mark you aim for, you then project the same storm into the future and/or
 simulate the erosion of the beach with a numerical model.
@@ -110,6 +110,9 @@ what the results mean for the management of this beach.
 
 ## Teamwork and timing
 
-Groups are assigned on **Moodle**. All groups can use all the GNSS profiles (datasets G01–G06):
-choose how many and which ones to model, and say why in the report. Each group writes its own
-report; waves, water levels, LiDAR and bathymetry can be shared between groups. Deadlines and the oral discussion of the report are announced on Moodle.
+Groups of **4 students** (at least 3) are assigned on **Moodle**. All groups can use all the GNSS
+profiles (datasets G01–G06): model **at least three profiles**, choose which ones and say why in the
+report. Several groups may choose the same storm; tell the instructor your storm in class. Each group
+writes its own report; waves, water levels, LiDAR and bathymetry can be shared between groups.
+**What is graded is the final report.** If needed, the instructor may ask the members of the group a
+few questions on the report, also to differentiate the marks. Deadlines are announced on Moodle.

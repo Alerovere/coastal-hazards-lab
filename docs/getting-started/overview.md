@@ -17,22 +17,25 @@ whole exercise.
 
 | Step | What you do | Tool | Level | Where it is explained |
 |---|---|---|---|---|
-| 1 | Get the base data (and, for Level 3, install the software) | Drive; QGIS | 1 (3) | {doc}`base-data`, {doc}`software` |
+| 1 | Get the base data and install QGIS (with GRASS) | Drive, QGIS | 1 | {doc}`base-data`, {doc}`software`, {doc}`notebooks` |
 | 2 | Convert the GNSS profiles from ellipsoidal heights to Genova 1942 | Excel or Python | 1 | {doc}`../fundamentals/vertical-datums` |
 | 3 | Choose a storm event | notebook 01 | 1 | {doc}`../modelling/event-selection` |
 | 4 | Download the waves for the event | notebook 01 | 1 | {doc}`../data/waves` |
 | 5 | Download the water levels for the event | Comune di Venezia website | 1 | {doc}`../data/water-levels` |
-| 6 | Compute runup, total water level and impact regime on your profiles | notebook 02, Part A | 1 | {doc}`../modelling/runup` |
+| 6 | Compute runup, total water level and impact regime on the profiles | notebook 02, Part A | 1 | {doc}`../modelling/runup` |
 | 7 | Download the LiDAR DTM tiles of the AOI and prepare the DTM | MASE portal, QGIS | 1 | {doc}`../data/lidar` |
 | 8 | Map the area reached by the water on the LiDAR | QGIS (`r.lake`) | 1 | {doc}`../modelling/inundation-maps` |
-| 9 | Download the sea-level projections for Venice | NASA tool | 2 | {doc}`../data/sea-level-rise` |
-| 10 | Repeat the runup and the maps with future sea level | notebook 02 Part B, QGIS | 2 | {doc}`../modelling/slr-scenario` |
-| 11 | Merge the LiDAR with the bathymetry (provided) | notebook 03 or QGIS | 3 | {doc}`../data/bathymetry`, {doc}`../modelling/topobathy-merge` |
-| 12 | Build and run an XBeach model with QBeach | QGIS + QBeach | 3 | {doc}`../modelling/xbeach-qbeach` |
-| 13 | Write the report | – | all | {doc}`../reference/deliverables` |
+| 9 | Write the report | – | all | {doc}`../reference/deliverables` |
+| 10 | Download the sea-level projections for Venice | NASA tool | 2 | {doc}`../data/sea-level-rise` |
+| 11 | Repeat the runup with future sea level | notebook 02, Part B | 2 | {doc}`../modelling/slr-scenario` |
+| 12 | Map the area reached by the water with future sea level | QGIS (`r.lake`) | 2 | {doc}`../modelling/inundation-maps` |
+| 13 | Install QBeach and XBeach | QGIS plugin | 3 | {doc}`software` |
+| 14 | Merge the LiDAR with the bathymetry (provided) | notebook 03 or QGIS | 3 | {doc}`../data/bathymetry`, {doc}`../modelling/topobathy-merge` |
+| 15 | Build and run an XBeach model | QBeach + XBeach | 3 | {doc}`../modelling/xbeach-qbeach` |
 
-The two notebooks run in **Google Colab** (nothing to install): open them from the links on the
-pages of steps 4 and 6. The maps are made in **QGIS**.
+The step numbers are the same as in {doc}`../assignment`. The three notebooks (01 waves,
+02 runup, 03 merge for XBeach) run in **Google Colab**, with nothing to install: open them from the
+links on the pages of steps 4, 6 and 14 ({doc}`notebooks`). The maps are made in **QGIS**.
 
 ## The model area (AOI)
 

@@ -1,6 +1,13 @@
 # Vertical datums: from the ellipsoid to Genova 1942
 
-*Level 1 – required.*
+```{admonition} At a glance
+:class: note
+**Step 2** · Level 1 · Excel or Python
+
+**You need:** `01_GNSS_profiles/` and `02_benchmark/` from the base data
+
+**You get:** your value of *N* and one `Gxx_G42.csv` per dataset, with columns `profile, x, y, dist_m, H_G42`
+```
 
 ## Three kinds of height
 
@@ -61,7 +68,7 @@ from the measurements in the shared folder.
    benchmark from the seven measurements. Mean or median? Look at the spread of the values
    and at the `Tilt angle` column, and justify your choice.
 2. Compute the local geoid undulation $N = h_{C1} - H_{C1}$.
-3. Apply $H = h - N$ to every point of your group's profiles.
+3. Apply $H = h - N$ to every point of the profiles you use (all groups can use all the datasets G01–G06).
 4. Compute also the heights above ZMPS: $H_{ZMPS} = H_{G42} + 0.2356$.
 5. Estimate the uncertainty of your heights. Consider at least:
    - the RTK precision (`Elevation RMS`) and the scatter of the benchmark measurements;
@@ -82,7 +89,7 @@ Excel is perfectly adequate for this exercise; LibreOffice Calc and Google Sheet
 2. **Benchmark.** In the benchmark sheet compute `=AVERAGE(...)`, `=MEDIAN(...)` and `=STDEV.S(...)`
    of the `Ellipsoidal height` column, then $N$ in a separate cell
    (for example `=B10-1.3668`).
-3. **Profiles.** In your group's file add a column `H_G42` with
+3. **Profiles.** In each profile file you use, add a column `H_G42` with
    `=[Ellipsoidal height cell] - $N$cell` (use an absolute reference such as `$B$10` for $N$),
    and a column `H_ZMPS` with `= H_G42 + 0.2356`.
 4. **Plot** each profile: elevation (`H_G42`) against point number, or against the distance from
@@ -130,8 +137,9 @@ Check the regular expression on your own point names: the survey teams did not a
 ```{tip}
 The distance along the profile is needed for the runup analysis. In Excel you can get it by
 loading the CSV in QGIS, reprojecting the points to UTM 33N (EPSG:32633), adding `$x` and `$y`
-with the field calculator, and computing the distance from the first point with
-`=SQRT((x-x0)^2+(y-y0)^2)`. Keep the two coordinate columns and name them `x` and `y`: the
+with the field calculator, and computing the distance from the **most seaward (lowest) point**
+of each profile with `=SQRT((x-x0)^2+(y-y0)^2)`, so that the distance increases landward, as
+the notebooks expect. Keep the two coordinate columns and name them `x` and `y`: the
 inundation map needs them. Save the sheet as CSV with the columns `profile, x, y, dist_m, H_G42`
 (comma separator, dot as decimal separator).
 ```

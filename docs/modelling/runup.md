@@ -91,7 +91,7 @@ forcing CSV written by `water_levels.py`:
 
 ```bash
 python scripts/python/runup_transects.py --profiles G04_G42.csv --forcing forcing_event.csv \
-       --profile-col profile --dist-col dist_m --z-col H_G42 --out runup_G04
+       --profile-col profile --dist-col dist_m --z-col H_G42 --out runup_group01
 ```
 
 ## Questions for your report
